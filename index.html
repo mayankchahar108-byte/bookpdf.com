@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <title>BOOKS — Free Digital Library</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">B</span><span><b id="siteName">BOOKS</b><small id="siteTagline">Free Digital Library</small></span></a>
+    <nav><a href="#library" data-en="Library" data-hi="लाइब्रेरी">लाइब्रेरी</a><a href="#about" data-en="About" data-hi="हमारे बारे में">हमारे बारे में</a><a href="#contact" data-en="Contact" data-hi="संपर्क">संपर्क</a></nav>
+    <div class="head-actions"><button class="lang-btn" id="langToggle">EN</button><button class="outline-btn" id="adminOpen">Admin</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-en="KNOWLEDGE WITHOUT BOUNDARIES" data-hi="ज्ञान की कोई सीमा नहीं">ज्ञान की कोई सीमा नहीं</span>
+        <h1 data-en="Discover. Read. Grow." data-hi="खोजें। पढ़ें। आगे बढ़ें।">खोजें। पढ़ें। आगे बढ़ें।</h1>
+        <p data-en="Explore a growing collection of freely available educational books and study material." data-hi="मुफ़्त और कानूनी रूप से उपलब्ध शैक्षिक पुस्तकों और अध्ययन सामग्री का संग्रह पढ़ें।">मुफ़्त और कानूनी रूप से उपलब्ध शैक्षिक पुस्तकों और अध्ययन सामग्री का संग्रह पढ़ें।</p>
+        <a class="gold-btn" href="#library" data-en="Explore Library" data-hi="लाइब्रेरी देखें">लाइब्रेरी देखें</a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="book-visual"><span>BOOKS</span><small>READ • LEARN • GROW</small></div><div class="spark s1">✦</div><div class="spark s2">✧</div></div>
+    </section>
+
+    <section class="library-section" id="library">
+      <div class="section-heading"><div><span class="eyebrow" data-en="THE COLLECTION" data-hi="पुस्तक संग्रह">पुस्तक संग्रह</span><h2 data-en="Explore the Library" data-hi="लाइब्रेरी में खोजें">लाइब्रेरी में खोजें</h2></div><span class="book-count" id="bookCount">0 Books</span></div>
+      <div class="filters"><input id="searchInput" type="search" placeholder="किताब, लेखक या विषय खोजें..."><select id="languageFilter"><option value="">सभी भाषाएँ</option><option value="Hindi">हिन्दी</option><option value="English">English</option></select><select id="categoryFilter"><option value="">सभी श्रेणियाँ</option></select></div>
+      <div id="bookGrid" class="book-grid"><div class="empty-state">लाइब्रेरी लोड हो रही है...</div></div>
+    </section>
+
+    <section class="about-section" id="about"><div><span class="eyebrow" data-en="OUR PURPOSE" data-hi="हमारा उद्देश्य">हमारा उद्देश्य</span><h2 data-en="Learning should be accessible to everyone." data-hi="शिक्षा तक पहुँच सभी के लिए आसान होनी चाहिए।">शिक्षा तक पहुँच सभी के लिए आसान होनी चाहिए।</h2></div><p data-en="BOOKS is a digital library for discovering educational resources that are legally free to read. Each listing should include its source and license information." data-hi="BOOKS एक डिजिटल लाइब्रेरी है जहाँ कानूनी रूप से मुफ़्त उपलब्ध शैक्षिक सामग्री पढ़ी जा सकती है। हर पुस्तक के साथ उसका स्रोत और लाइसेंस दिया जाना चाहिए।">BOOKS एक डिजिटल लाइब्रेरी है जहाँ कानूनी रूप से मुफ़्त उपलब्ध शैक्षिक सामग्री पढ़ी जा सकती है। हर पुस्तक के साथ उसका स्रोत और लाइसेंस दिया जाना चाहिए।</p></section>
+    <section class="contact-section" id="contact"><div><span class="eyebrow">CONNECT</span><h2 data-en="Stay connected" data-hi="हमसे जुड़े रहें">हमसे जुड़े रहें</h2><p id="contactText">संपर्क और सोशल लिंक जल्द उपलब्ध होंगे।</p></div><div id="socialLinks" class="social-links"></div></section>
+  </main>
+
+  <footer><span>© <span id="year"></span> <b id="footerName">BOOKS</b></span><span>Made by <b>MAYANK CHAHAR</b></span></footer>
+
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <section class="admin-modal">
+      <button class="close-btn" id="adminClose" aria-label="Close">×</button>
+      <div id="loginPanel"><span class="eyebrow">RESTRICTED AREA</span><h2>Admin Login</h2><p class="muted">यहाँ केवल अधिकृत Admin प्रवेश कर सकता है।</p>
+        <form id="loginForm"><label>Email<input id="adminEmail" type="email" required autocomplete="username"></label><label>Password<input id="adminPassword" type="password" required autocomplete="current-password"></label><button class="gold-btn full" type="submit">Login</button><p id="loginMessage" class="form-message"></p></form>
+      </div>
+      <div id="dashboardPanel" hidden>
+        <div class="admin-head"><div><span class="eyebrow">CONTROL CENTER</span><h2>Admin Dashboard</h2></div><button class="outline-btn" id="logoutBtn">Logout</button></div>
+        <div class="admin-tabs"><button class="tab active" data-tab="booksTab">Books</button><button class="tab" data-tab="siteTab">Website Settings</button></div>
+        <div id="booksTab" class="tab-panel">
+          <h3 id="bookFormTitle">Add a book</h3>
+          <form id="bookForm" class="admin-form">
+            <input type="hidden" id="editBookId">
+            <label>Book title *<input id="bookTitle" required maxlength="180"></label>
+            <div class="two-col"><label>Author<input id="bookAuthor" maxlength="120"></label><label>Language<select id="bookLanguage"><option>Hindi</option><option>English</option></select></label></div>
+            <div class="two-col"><label>Category<input id="bookCategory" placeholder="e.g. Science" maxlength="80"></label><label>Subject / Class<input id="bookSubject" placeholder="e.g. Class 10 Maths" maxlength="100"></label></div>
+            <label>Description<textarea id="bookDescription" rows="2" maxlength="700"></textarea></label>
+            <label>Source URL<input id="bookSource" type="url" placeholder="https://..."></label>
+            <label>License / Permission details *<input id="bookLicense" required placeholder="Public domain / CC BY / Written permission"></label>
+            <label>PDF file <input id="bookPdf" type="file" accept="application/pdf,.pdf"></label>
+            <label>Cover image URL (optional)<input id="bookCover" type="url" placeholder="https://..."></label>
+            <button class="gold-btn full" type="submit">Save book</button><button class="text-btn full" type="button" id="cancelEdit" hidden>Cancel edit</button>
+            <p id="bookMessage" class="form-message"></p>
+          </form>
+          <h3>Published books</h3><div id="adminBookList" class="admin-book-list"></div>
+        </div>
+        <div id="siteTab" class="tab-panel" hidden>
+          <h3>Website content</h3><form id="settingsForm" class="admin-form">
+            <label>Website name<input id="settingName" maxlength="60"></label>
+            <label>Tagline<input id="settingTagline" maxlength="120"></label>
+            <label>Contact message<input id="settingContact" maxlength="240"></label>
+            <label>Telegram URL<input id="settingTelegram" type="url"></label>
+            <label>YouTube URL<input id="settingYoutube" type="url"></label>
+            <label>WhatsApp URL<input id="settingWhatsapp" type="url"></label>
+            <label>Instagram URL<input id="settingInstagram" type="url"></label>
+            <button class="gold-btn full" type="submit">Save website settings</button><p id="settingsMessage" class="form-message"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
