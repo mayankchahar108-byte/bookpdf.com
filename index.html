@@ -82,5 +82,17 @@
 
   <script src="config.js"></script>
   <script src="app.js"></script>
-</body>
+</body><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = sb_publishable_Kabse1laXgdnQtxcLHmgxA_fdX0GMLm
+const SUPABASE_ANON_KEY = sb_publishable_Kabse1laXgdnQtxcLHmgxA_fdX0GMLm
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+console.log("BOOKS Supabase Connected!");
+</script>
 </html>
